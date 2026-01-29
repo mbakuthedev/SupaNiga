@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FACC15"/>
+      <stop offset="1" stop-color="#EAB308"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#FACC15" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Optional brace glow ring (toggle by CSS or runtime) -->
+  <circle id="braceGlow" cx="80" cy="88" r="44" fill="url(#glow)" opacity="0"/>
+
+  <!-- Shadow -->
+  <ellipse cx="80" cy="144" rx="36" ry="9" fill="#020617" opacity="0.75"/>
+
+  <!-- Elder bundle (behind torso) -->
+  <g id="elder" transform="translate(0,0)">
+    <!-- wrap -->
+    <ellipse cx="52" cy="74" rx="14" ry="24" fill="#F97316"/>
+    <!-- textile cross pattern -->
+    <path d="M44 66 L60 82 M60 66 L44 82" stroke="#FED7AA" stroke-width="2" opacity="0.9" stroke-linecap="round"/>
+    <!-- small charm -->
+    <circle id="charm" cx="42" cy="90" r="4" fill="#FACC15"/>
+    <path d="M42 94 L42 100" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Supaniga -->
+  <g id="supaniga">
+    <!-- legs -->
+    <rect x="66" y="108" width="12" height="28" rx="3" fill="#0F172A"/>
+    <rect x="82" y="108" width="12" height="28" rx="3" fill="#0F172A"/>
+    <!-- boots -->
+    <rect x="62" y="134" width="18" height="8" rx="3" fill="#020617"/>
+    <rect x="80" y="134" width="18" height="8" rx="3" fill="#020617"/>
+
+    <!-- torso -->
+    <rect x="58" y="56" width="44" height="58" rx="8" fill="url(#cloth)"/>
+    <rect x="64" y="62" width="32" height="46" rx="6" fill="#1E293B" opacity="0.8"/>
+
+    <!-- strap (diagonal) -->
+    <path d="M60 66 C78 74, 86 80, 102 92" stroke="#FED7AA" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    <path d="M60 66 C78 74, 86 80, 102 92" stroke="#FACC15" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- arms -->
+    <rect x="46" y="70" width="14" height="34" rx="6" fill="#0F172A"/>
+    <rect x="100" y="70" width="14" height="34" rx="6" fill="#0F172A"/>
+    <!-- forearm wraps -->
+    <path d="M48 86 L58 86 M48 92 L58 92 M48 98 L58 98" stroke="#F97316" stroke-width="2" opacity="0.9" stroke-linecap="round"/>
+    <path d="M102 86 L112 86 M102 92 L112 92 M102 98 L112 98" stroke="#F97316" stroke-width="2" opacity="0.9" stroke-linecap="round"/>
+
+    <!-- head -->
+    <circle cx="80" cy="42" r="14" fill="url(#skin)"/>
+    <!-- eyes -->
+    <circle cx="75" cy="40" r="2" fill="#020617" opacity="0.9"/>
+    <circle cx="85" cy="40" r="2" fill="#020617" opacity="0.9"/>
+    <!-- brow line -->
+    <path d="M72 36 C75 34, 77 34, 80 35 C83 34, 85 34, 88 36" stroke="#020617" stroke-width="2" opacity="0.65" stroke-linecap="round"/>
+    <!-- subtle marking -->
+    <path d="M88 44 C92 46, 92 50, 88 52" stroke="#F97316" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+  </g>
+</svg>
+

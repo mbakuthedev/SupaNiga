@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SUPANIGA – The Broken Way (Prototype)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at top, #0f172a, #020617 60%);
+        color: #e5e7eb;
+        overflow: hidden;
+      }
+      #game-root {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        height: 100vh;
+        padding: 12px;
+        gap: 8px;
+      }
+      .title-bar {
+        text-align: center;
+      }
+      .title-bar h1 {
+        letter-spacing: 0.2em;
+        font-size: 1.4rem;
+      }
+      .title-bar small {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+      #game-container {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: linear-gradient(to top, #020617, #111827);
+      }
+      canvas {
+        display: block;
+        background: linear-gradient(to top, #020617, #0b1120);
+      }
+      .hud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 960px;
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+      .balance-meter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .meter-bar {
+        width: 120px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+      }
+      .meter-fill {
+        height: 100%;
+        width: 60%;
+        background: linear-gradient(90deg, #22c55e, #eab308);
+        transition: width 0.08s linear, background 0.08s linear;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .legend span {
+        opacity: 0.85;
+      }
+      .key {
+        padding: 1px 6px;
+        border-radius: 4px;
+        border: 1px solid rgba(148, 163, 184, 0.8);
+        background: rgba(15, 23, 42, 0.75);
+        margin-right: 2px;
+        color: #e5e7eb;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle at top,
+            rgba(15, 23, 42, 0.96),
+            rgba(2, 6, 23, 0.98)
+          ),
+          repeating-linear-gradient(
+            135deg,
+            rgba(15, 23, 42, 0.5),
+            rgba(15, 23, 42, 0.5) 2px,
+            transparent 2px,
+            transparent 4px
+          );
+        color: #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        text-align: center;
+        z-index: 10;
+      }
+      .overlay h2 {
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        color: #f97316;
+        margin-bottom: 10px;
+      }
+      .overlay p {
+        max-width: 520px;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .overlay .tagline {
+        margin-top: 10px;
+        font-weight: 600;
+        color: #fbbf24;
+        letter-spacing: 0.08em;
+      }
+      .overlay .prompt {
+        margin-top: 14px;
+        font-size: 0.8rem;
+        color: #9ca3af;
+      }
+      .dialogue-box {
+        position: absolute;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        max-width: 520px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.86);
+        border: 1px solid rgba(248, 250, 252, 0.18);
+        color: #e5e7eb;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        backdrop-filter: blur(10px);
+      }
+      .dialogue-speaker {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.7rem;
+        color: #facc15;
+        margin-bottom: 4px;
+      }
+      .footer-note {
+        font-size: 0.7rem;
+        color: #6b7280;
+        margin-top: 2px;
+      }
+      @media (max-width: 900px) {
+        #game-container {
+          transform: scale(0.9);
+        }
+        .hud {
+          transform: scale(0.9);
+        }
+      }
+      @media (max-width: 780px) {
+        body {
+          overflow: auto;
+        }
+        #game-root {
+          padding: 6px;
+        }
+        #game-container {
+          transform: scale(0.8);
+        }
+        .hud {
+          transform: scale(0.85);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-root">
+      <div class="title-bar">
+        <h1>SUPANIGA</h1>
+        <small>Strength is what you carry.</small>
+      </div>
+      <div id="game-container">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+        <div id="overlay" class="overlay"></div>
+        <div id="dialogue" class="dialogue-box" style="display: none">
+          <div class="dialogue-speaker" id="dialogue-speaker"></div>
+          <div id="dialogue-text"></div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="balance-meter">
+          <span>BALANCE</span>
+          <div class="meter-bar">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><span class="key">← →</span> Move</span>
+          <span><span class="key">Space</span> Jump</span>
+          <span><span class="key">Shift</span> Hold Strong (brace)</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        Prototype – Level 1: The Broken Way. Narrative, art, and mechanics are
+        work-in-progress.
+      </div>
+    </div>
+    <!-- Preload character SVG so canvas can draw it quickly -->
+    <img
+      id="supaniga-sprite"
+      src="assets/supaniga.svg"
+      alt="Supaniga character sprite"
+      style="display: none"
+    />
+    <script src="main.js"></script>
+  </body>
+</html>
+
